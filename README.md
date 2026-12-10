@@ -2,6 +2,8 @@
 
 **Import any customer's messy spreadsheet into a clean target schema in minutes, with a human approving every fix, and an honest benchmark that says how often it is right.**
 
+**[Try the live demo](https://onboardiq-smoky.vercel.app)**: open a sample register, approve the fixes, download the clean CSV or dbt project. No sign-up; sample files only, all fictional.
+
 ![OnboardIQ review flow: open a messy export register, approve mappings with one key, see the clean data](docs/img/demo.gif)
 
 Customer onboarding often stalls on one file: an export register with title rows, a two-row header, `Qty` values like "25.5 MT", `₹4,59,000/-`, `7.2 Lakh`, dates in three formats, a totals row, and columns called *Tarikh*, *Consignee* and *Inv#*. OnboardIQ:
