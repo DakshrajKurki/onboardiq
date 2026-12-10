@@ -1,0 +1,63 @@
+{
+  "tasks": 10,
+  "embedder": "tfidf",
+  "configs": {
+    "lexical only": {
+      "mrr": 0.469,
+      "recall@1": 0.409,
+      "recall@5": 0.508,
+      "pairs": 193,
+      "seconds": 2.5,
+      "per_task": {
+        "cao": 0.558,
+        "clark": 0.409,
+        "dou": 0.45,
+        "gilette": 0.609,
+        "huang": 0.309,
+        "krug": 0.306,
+        "mcdermott": 0.421,
+        "satpathy": 0.566,
+        "vasaikar": 0.456,
+        "wang": 0.59
+      }
+    },
+    "+ semantic": {
+      "mrr": 0.447,
+      "recall@1": 0.363,
+      "recall@5": 0.544,
+      "pairs": 193,
+      "seconds": 3.2,
+      "per_task": {
+        "cao": 0.565,
+        "clark": 0.369,
+        "dou": 0.436,
+        "gilette": 0.549,
+        "huang": 0.268,
+        "krug": 0.378,
+        "mcdermott": 0.432,
+        "satpathy": 0.488,
+        "vasaikar": 0.421,
+        "wang": 0.58
+      }
+    },
+    "+ values (overlap with target examples)": {
+      "mrr": 0.459,
+      "recall@1": 0.358,
+      "recall@5": 0.601,
+      "pairs": 193,
+      "seconds": 10.3,
+      "per_task": {
+        "cao": 0.56,
+        "clark": 0.367,
+        "dou": 0.432,
+        "gilette": 0.535,
+        "huang": 0.258,
+        "krug": 0.453,
+        "mcdermott": 0.435,
+        "satpathy": 0.489,
+        "vasaikar": 0.623,
+        "wang": 0.557
+      }
+    }
+  }
+}

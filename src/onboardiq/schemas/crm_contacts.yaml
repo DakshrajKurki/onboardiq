@@ -1,0 +1,52 @@
+name: crm_contacts
+description: CRM contact import for a B2B SaaS tool. One row per contact person.
+fields:
+  - name: first_name
+    type: string
+    required: true
+    description: Given name of the contact
+    synonyms: [first, given name, fname, forename]
+  - name: last_name
+    type: string
+    description: Family name of the contact
+    synonyms: [last, surname, lname, family name]
+  - name: email
+    type: email
+    required: true
+    description: Work email address
+    synonyms: [email address, e-mail, mail, email id, work email]
+  - name: phone
+    type: phone
+    description: Mobile or office phone number
+    synonyms: [mobile, phone number, contact number, mob, cell, tel]
+  - name: company
+    type: string
+    description: Company or account the contact belongs to
+    synonyms: [company name, organisation, organization, account, firm, employer]
+  - name: job_title
+    type: string
+    description: Job title or designation
+    synonyms: [title, designation, role, position]
+  - name: city
+    type: string
+    validator: in_city
+    description: City of the contact
+    synonyms: [town, location, city name]
+  - name: state
+    type: string
+    validator: in_state
+    description: Indian state of the contact
+    synonyms: [province, region, state name]
+  - name: pincode
+    type: string
+    validator: pincode
+    description: 6-digit PIN code
+    synonyms: [pin, pin code, postal code, zip, zipcode]
+  - name: created_at
+    type: date
+    description: Date the contact was added
+    synonyms: [created, created on, date added, signup date, added on]
+  - name: annual_revenue_inr
+    type: amount
+    description: Annual revenue of the contact's company in rupees
+    synonyms: [revenue, turnover, annual turnover, arr]

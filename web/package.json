@@ -1,0 +1,28 @@
+{
+  "name": "onboardiq-web",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "build:demo": "python3 ../scripts/export_demo_data.py demo-data && npm run build:static",
+    "build:static": "rm -rf public/demo && cp -r demo-data public/demo && NEXT_PUBLIC_DEMO=1 next build && rm -rf public/demo"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@xyflow/react": "^13.0.3",
+    "motion": "^15.0.2",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

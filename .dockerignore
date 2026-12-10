@@ -1,0 +1,8 @@
+**/node_modules
+web/.next
+web/out
+bench_out
+bench_data
+**/__pycache__
+*.egg-info
+.git

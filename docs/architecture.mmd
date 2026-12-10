@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph In["Customer file"]
+    F[CSV / Excel<br/>titles, grouped headers,<br/>totals, side tables]
+  end
+  subgraph Engine["OnboardIQ engine (Python)"]
+    direction LR
+    I[Ingest<br/>find the real table] --> P[Profile<br/>14 validators incl.<br/>GSTIN checksum, lakh/crore]
+    P --> R[Retrieve<br/>header · meaning · values]
+    R --> M{Memory}
+    M --> L[LLM rerank<br/>1 call per file,<br/>ambiguous columns only,<br/>PII masked]
+    L --> A[Assign<br/>Hungarian + NONE slots]
+    A --> T[1:N templates<br/>25 MT → qty + unit]
+    T --> C[Calibrate & route<br/>auto · review · manual]
+  end
+  subgraph Review["Review session"]
+    S[Fix cards<br/>approve / reject / edit<br/>undo + audit log]
+  end
+  subgraph Out["Hand-off"]
+    O1[Clean CSV / Parquet]
+    O2[dbt seed + staging model<br/>+ tests + lineage]
+    O3[Data contract YAML]
+  end
+  F --> I
+  C --> S
+  S -->|learn| M
+  S --> X[Typed transform DSL<br/>+ validation] --> O1 & O2 & O3
+  UI[Next.js mission control] <-->|REST + SSE| API[FastAPI]
+  MCP[MCP server<br/>Claude / Cursor] --> S
+  API --> S

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onboardiq"
+version = "0.3.0"
+description = "Human-approved agent that imports messy customer spreadsheets into a clean target schema, with a reproducible accuracy benchmark."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Dakshraj Singh Chandawat" }]
+dependencies = [
+  "polars>=1.0",
+  "openpyxl>=3.1",
+  "rapidfuzz>=3.0",
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "phonenumbers>=8.13",
+  "dateparser>=1.2",
+  "typer>=0.12",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=3.0"]
+server = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+mcp = ["fastmcp>=2.10"]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+all = ["onboardiq[embeddings,server,mcp,dev]"]
+
+[project.scripts]
+onboardiq = "onboardiq.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+onboardiq = ["schemas/*.yaml", "data/*.json", "data/demo/*", "web/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

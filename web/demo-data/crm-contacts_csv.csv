@@ -1,0 +1,88 @@
+first_name,last_name,email,phone,company,job_title,city,state,pincode,created_at,annual_revenue_inr
+,,meera.mehta@omsaimarbles.in,,Om Sai Marbles,Purchase Manager,,Tamil Nadu,,2026-05-23,7500000.0
+Neha,Nair,neha.nair@arihantinfra.in,+918855712377,Arihant Infra,Data Analyst,,Maharashtra,457037,2026-06-10,
+Neha,Gupta,neha.gupta@kumarbuilders.in,+918829819092,Kumar Builders,Procurement Lead,,Rajasthan,351738,2026-04-30,2500000.0
+Neha,Das,neha.das@vardhmanestate.in,+918342443264,Vardhman Estates,CTO,,Maharashtra,483261,2026-09-05,7500000.0
+Siddharth,Mehta,siddharth.mehta@vardhmanestate.in,+918042850335,Vardhman Estates,Purchase Manager,,Rajasthan,390549,2026-11-23,30000000.0
+Aditya,Mehta,aditya.mehta@arihantinfra.in,+919529887233,Arihant Infra,Procurement Lead,,Telangana,505284,2026-04-10,7500000.0
+Dev,Patel,dev.patel@royaltilesgall.in,+918399837084,Royal Tiles Gallery,Head of Finance,,Karnataka,561196,2026-07-29,12000000.0
+Riya,Bose,riya.bose@royaltilesgall.in,+917882766688,Royal Tiles Gallery,Data Analyst,,Maharashtra,457893,2026-05-09,150000000.0
+Rahul,Bose,rahul.bose@omsaimarbles.in,+919872133946,Om Sai Marbles,Purchase Manager,,Gujarat,388865,2026-08-25,12000000.0
+Kavya,Nair,kavya.nair@patelinteriors.in,+918574962157,Patel Interiors,Purchase Manager,,Maharashtra,405858,2026-10-25,12000000.0
+Vikram,Kulkarni,vikram.kulkarni@omsaimarbles.in,+919292235116,Om Sai Marbles,Procurement Lead,,Karnataka,564239,2026-07-07,7500000.0
+Nikhil,Bose,nikhil.bose@modernhomespvt.in,+917776145788,Modern Homes Pvt Ltd,CTO,,Rajasthan,336892,2026-09-02,420000000.0
+Pooja,Kulkarni,pooja.kulkarni@patelinteriors.in,+917377409496,,Purchase Manager,,Telangana,503476,2026-06-23,4000000.0
+Arjun,Reddy,arjun.reddy@sharmasons.in,+916778490526,Sharma & Sons,Operations Manager,,Gujarat,384681,2026-11-23,30000000.0
+Rohan,Das,rohan.das@saikrupadevelo.in,+918480304752,Sai Krupa Developers,Head of Finance,,Karnataka,567704,2026-11-04,420000000.0
+Isha,Gupta,isha.gupta@sharmasons.in,+918487813312,Sharma & Sons,Data Analyst,,Tamil Nadu,631767,2026-04-07,150000000.0
+Aman,Rao,aman.rao@omsaimarbles.in,+919050057448,Om Sai Marbles,Operations Manager,,Gujarat,388808,2026-09-13,30000000.0
+Rohan,Sharma,rohan.sharma@royaltilesgall.in,+917764605862,Royal Tiles Gallery,Sales Director,,Uttar Pradesh,,2026-06-20,30000000.0
+Aman,Verma,aman.verma@vardhmanestate.in,+918734606904,Vardhman Estates,Data Analyst,,Karnataka,565470,2026-06-26,7500000.0
+Kavya,Gupta,kavya.gupta@sharmasons.in,+918029320663,Sharma & Sons,CTO,,Uttar Pradesh,270992,2026-05-25,7500000.0
+Sneha,Bose,sneha.bose@lakshmigranite.in,+916865259992,Lakshmi Granites,,,Rajasthan,301234,2026-07-26,2500000.0
+Isha,Reddy,isha.reddy@shreebalajicon.in,+918452836853,Shree Balaji Constructions,Data Analyst,,Telangana,505487,2026-05-23,150000000.0
+Nikhil,Khan,nikhil.khan@vardhmanestate.in,+919281359042,Vardhman Estates,Founder,,Gujarat,382183,2026-11-01,85000000.0
+Rohan,Kulkarni,rohan.kulkarni@shreebalajicon.in,+919767785658,Shree Balaji Constructions,Sales Director,,Telangana,500901,2026-05-01,7500000.0
+Aman,Chandawat,aman.chandawat@sharmasons.in,+919193992739,Sharma & Sons,Head of Finance,,Delhi,114746,2026-10-06,7500000.0
+Meera,Sharma,meera.sharma@royaltilesgall.in,+917556773084,Royal Tiles Gallery,Operations Manager,,Delhi,116952,2026-04-26,12000000.0
+Pooja,Das,pooja.das@royaltilesgall.in,+918448664336,Royal Tiles Gallery,Procurement Lead,,Telangana,503208,2026-06-26,2500000.0
+Kavya,Iyer,kavya.iyer@vardhmanestate.in,+917544981388,Vardhman Estates,Operations Manager,,Delhi,118726,2026-10-23,150000000.0
+Meera,Gupta,meera.gupta@guptastonetrad.in,+918558104728,Gupta Stone Traders,Sales Director,,Uttar Pradesh,235239,2026-10-17,2500000.0
+Dev,Verma,dev.verma@patelinteriors.in,+918442694720,Patel Interiors,Data Analyst,,Delhi,111826,2026-06-19,150000000.0
+Kavya,Singh,kavya.singh@shreebalajicon.in,+917860079501,Shree Balaji Constructions,Data Analyst,,Tamil Nadu,633156,2026-07-11,7500000.0
+Tanvi,Joshi,tanvi.joshi@patelinteriors.in,+918752070300,Patel Interiors,CTO,,Maharashtra,479778,2026-04-16,4000000.0
+Vikram,Bose,vikram.bose@omsaimarbles.in,+917854318917,Om Sai Marbles,Data Analyst,,Tamil Nadu,671854,2026-07-02,30000000.0
+Isha,Kulkarni,isha.kulkarni@guptastonetrad.in,+919468004204,Gupta Stone Traders,Founder,,Karnataka,567222,2026-09-19,420000000.0
+Nikhil,Chandawat,nikhil.chandawat@sharmasons.in,+917045181681,Sharma & Sons,Sales Director,,Karnataka,569985,2026-09-05,12000000.0
+Arjun,Verma,arjun.verma@royaltilesgall.in,+919606472897,Royal Tiles Gallery,Operations Manager,,Uttar Pradesh,273578,2026-11-01,12000000.0
+Kavya,Iyer,kavya.iyer@krishnadecor.in,+916645719339,Krishna Decor,Data Analyst,,Karnataka,568817,2026-10-05,7500000.0
+Vikram,Bose,vikram.bose@shreebalajicon.in,+916578719814,Shree Balaji Constructions,CTO,,Karnataka,560576,2026-05-21,30000000.0
+Dev,Joshi,dev.joshi@vardhmanestate.in,+919560653949,Vardhman Estates,Founder,,Uttar Pradesh,223713,2026-11-07,12000000.0
+Dev,Patel,dev.patel@lakshmigranite.in,+917638175791,Lakshmi Granites,Data Analyst,,Karnataka,564621,2026-10-11,7500000.0
+Siddharth,Khan,siddharth.khan@guptastonetrad.in,+918940848715,Gupta Stone Traders,Procurement Lead,,Tamil Nadu,627509,2026-09-26,7500000.0
+Riya,Verma,riya.verma@sharmasons.in,+919154179242,Sharma & Sons,Purchase Manager,,Rajasthan,337337,2026-05-18,420000000.0
+Neha,Mehta,neha.mehta@kumarbuilders.in,+916061195039,Kumar Builders,Operations Manager,,Tamil Nadu,657560,2026-08-04,85000000.0
+Nikhil,Bose,nikhil.bose@patelinteriors.in,+916613248201,Patel Interiors,Purchase Manager,,Tamil Nadu,619272,2026-05-31,12000000.0
+Priya,Nair,priya.nair@kumarbuilders.in,+917216278514,Kumar Builders,Operations Manager,,Maharashtra,492707,2026-08-02,420000000.0
+Vikram,Das,vikram.das@guptastonetrad.in,+917888177771,Gupta Stone Traders,Data Analyst,,Gujarat,386168,2026-08-06,150000000.0
+Aman,Bose,aman.bose@saikrupadevelo.in,+918594461239,Sai Krupa Developers,Data Analyst,,Uttar Pradesh,267639,2026-04-24,2500000.0
+Isha,Joshi,isha.joshi@modernhomespvt.in,+918889775831,Modern Homes Pvt Ltd,Procurement Lead,,Rajasthan,398983,2026-04-18,150000000.0
+Karan,Iyer,karan.iyer@patelinteriors.in,+919049353584,Patel Interiors,Founder,,Gujarat,384247,2026-04-25,420000000.0
+,,tanvi.nair@modernhomespvt.in,+917388715271,Modern Homes Pvt Ltd,Founder,,Delhi,111589,2026-08-24,30000000.0
+Tanvi,Bose,tanvi.bose@vardhmanestate.in,+918052967929,Vardhman Estates,Founder,,Delhi,112646,2026-09-20,12000000.0
+Sneha,Iyer,sneha.iyer@sharmasons.in,+916015658387,Sharma & Sons,Data Analyst,,Maharashtra,422701,2026-06-16,7500000.0
+,,kavya.verma@vardhmanestate.in,+919910950396,Vardhman Estates,Head of Finance,,Maharashtra,456837,2026-09-11,7500000.0
+Nikhil,Verma,nikhil.verma@vardhmanestate.in,+919837916629,Vardhman Estates,Purchase Manager,,Uttar Pradesh,221378,2026-08-20,4000000.0
+Karan,Nair,karan.nair@royaltilesgall.in,+917979411501,Royal Tiles Gallery,Procurement Lead,,Uttar Pradesh,292742,2026-06-04,7500000.0
+,,ananya.verma@shreebalajicon.in,+916731128148,Shree Balaji Constructions,Founder,,Maharashtra,414010,2026-09-15,30000000.0
+Kavya,Gupta,kavya.gupta@patelinteriors.in,+916847236182,Patel Interiors,Head of Finance,,Karnataka,568395,2026-11-20,2500000.0
+Vikram,Verma,vikram.verma@royaltilesgall.in,+917440772825,Royal Tiles Gallery,Procurement Lead,,Maharashtra,404743,2026-05-23,2500000.0
+Meera,Sharma,meera.sharma@royaltilesgall.in,+919317745537,Royal Tiles Gallery,,,Maharashtra,478799,2026-07-12,30000000.0
+Isha,Iyer,isha.iyer@modernhomespvt.in,+916288902883,Modern Homes Pvt Ltd,Operations Manager,,Telangana,501254,2026-08-17,30000000.0
+Kavya,Kulkarni,kavya.kulkarni@shreebalajicon.in,+916081068119,Shree Balaji Constructions,Procurement Lead,,Rajasthan,333987,2026-08-11,30000000.0
+Rohan,Sharma,rohan.sharma@omsaimarbles.in,+917214561370,Om Sai Marbles,Data Analyst,,Rajasthan,,2026-08-03,4000000.0
+Dev,Verma,dev.verma@guptastonetrad.in,+918244322382,Gupta Stone Traders,Purchase Manager,,Uttar Pradesh,261542,2026-06-22,7500000.0
+Meera,Rao,meera.rao@vardhmanestate.in,+918273427284,Vardhman Estates,Procurement Lead,,Telangana,503998,,2500000.0
+Ananya,Rao,ananya.rao@guptastonetrad.in,+916761851725,Gupta Stone Traders,Founder,,Uttar Pradesh,282330,2026-07-31,420000000.0
+Sneha,Rao,sneha.rao@modernhomespvt.in,+919987771291,Modern Homes Pvt Ltd,Purchase Manager,,Rajasthan,388777,2026-09-14,4000000.0
+Sneha,Das,sneha.das@modernhomespvt.in,+916043856836,Modern Homes Pvt Ltd,Data Analyst,,Tamil Nadu,609642,2026-06-09,12000000.0
+Vikram,Gupta,vikram.gupta@kumarbuilders.in,+917670495097,Kumar Builders,Founder,,Rajasthan,321024,2026-04-07,7500000.0
+Pooja,Iyer,pooja.iyer@guptastonetrad.in,+917888225268,Gupta Stone Traders,Head of Finance,,Tamil Nadu,695889,2026-05-23,150000000.0
+Rahul,Verma,rahul.verma@krishnadecor.in,+918404888074,Krishna Decor,Founder,,Tamil Nadu,688730,2026-08-05,7500000.0
+Aditya,Bose,aditya.bose@guptastonetrad.in,+918821419946,Gupta Stone Traders,Data Analyst,,,569479,2026-04-03,150000000.0
+Pooja,Joshi,pooja.joshi@saikrupadevelo.in,+917118728941,Sai Krupa Developers,Founder,,Telangana,506808,2026-05-26,150000000.0
+Aman,Verma,aman.verma@arihantinfra.in,+919707638186,Arihant Infra,Operations Manager,,Karnataka,563921,2026-06-25,150000000.0
+Karan,Joshi,karan.joshi@lakshmigranite.in,+918638251877,Lakshmi Granites,Head of Finance,,Uttar Pradesh,261162,2026-11-08,12000000.0
+Rohan,Joshi,rohan.joshi@krishnadecor.in,+918763317364,Krishna Decor,CTO,,Telangana,502378,2026-05-08,12000000.0
+Arjun,Nair,arjun.nair@modernhomespvt.in,+917772889926,Modern Homes Pvt Ltd,Purchase Manager,,Tamil Nadu,600519,2026-06-02,420000000.0
+Karan,Joshi,karan.joshi@lakshmigranite.in,+916629696400,Lakshmi Granites,Purchase Manager,,Maharashtra,402689,2026-09-19,150000000.0
+Tanvi,Gupta,tanvi.gupta@royaltilesgall.in,+919662947140,Royal Tiles Gallery,CTO,,Tamil Nadu,,2026-04-20,150000000.0
+Vikram,Iyer,vikram.iyer@vardhmanestate.in,+919985334335,Vardhman Estates,Purchase Manager,,Karnataka,564121,2026-08-27,150000000.0
+Ananya,Singh,ananya.singh@omsaimarbles.in,+919048833493,Om Sai Marbles,Founder,,Tamil Nadu,661389,2026-11-03,420000000.0
+Sneha,Sharma,sneha.sharma@kumarbuilders.in,+917631179734,Kumar Builders,CTO,,Gujarat,381800,2026-08-28,30000000.0
+Aman,Nair,aman.nair@guptastonetrad.in,+917704099200,Gupta Stone Traders,CTO,,Delhi,119030,2026-04-01,30000000.0
+Tanvi,Verma,tanvi.verma@kumarbuilders.in,+918369462150,Kumar Builders,Operations Manager,,Maharashtra,414891,2026-07-26,85000000.0
+Riya,Nair,riya.nair@omsaimarbles.in,+918134381819,Om Sai Marbles,Head of Finance,,Karnataka,569156,2026-07-29,30000000.0
+Pooja,Nair,pooja.nair@shreebalajicon.in,+918595342201,Shree Balaji Constructions,Founder,,Maharashtra,442856,2026-09-04,150000000.0
+Ananya,Kulkarni,ananya.kulkarni@arihantinfra.in,+917113981739,Arihant Infra,Procurement Lead,,Maharashtra,439009,2026-08-09,4000000.0
+Nikhil,Reddy,nikhil.reddy@vardhmanestate.in,+919014624161,Vardhman Estates,Purchase Manager,,Maharashtra,482730,2026-10-21,12000000.0

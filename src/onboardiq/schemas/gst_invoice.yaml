@@ -1,0 +1,68 @@
+name: gst_invoice
+description: Domestic GST sales invoice register (B2B), one row per invoice.
+fields:
+  - name: invoice_no
+    type: string
+    required: true
+    description: Tax invoice number
+    synonyms: [invoice number, inv no, bill no, voucher no, invoice id, invoice reference]
+  - name: invoice_date
+    type: date
+    required: true
+    description: Invoice date
+    synonyms: [inv date, bill date, date, voucher date, dated]
+  - name: customer_name
+    type: string
+    required: true
+    description: Name of the buyer (recipient) business
+    synonyms: [party name, buyer, customer, recipient name, party, client]
+  - name: customer_gstin
+    type: string
+    validator: gstin
+    description: GSTIN of the recipient business
+    synonyms: [gstin of recipient, party gstin, buyer gstin, gst no, gstin uin]
+  - name: customer_pan
+    type: string
+    validator: pan
+    description: PAN of the recipient
+    synonyms: [pan, pan no, party pan, pan number]
+  - name: place_of_supply
+    type: string
+    validator: in_state
+    description: State of supply, e.g. 08-Rajasthan
+    synonyms: [pos, state, supply state, state of supply]
+  - name: taxable_value
+    type: amount
+    required: true
+    description: Taxable value before GST in rupees
+    synonyms: [taxable amt, assessable value, taxable amount, value before tax, basic amount]
+  - name: gst_rate
+    type: number
+    description: GST rate in percent
+    synonyms: [rate, tax rate, gst %, rate of tax, gst rate %]
+  - name: cgst
+    type: amount
+    description: Central GST amount
+    synonyms: [cgst amt, central tax, cgst amount]
+  - name: sgst
+    type: amount
+    description: State GST amount
+    synonyms: [sgst amt, state tax, sgst amount, utgst]
+  - name: igst
+    type: amount
+    description: Integrated GST amount
+    synonyms: [igst amt, integrated tax, igst amount]
+  - name: invoice_total
+    type: amount
+    required: true
+    description: Total invoice value including tax
+    synonyms: [total, grand total, invoice value, net amount, total amount, bill amount]
+  - name: customer_phone
+    type: phone
+    description: Contact mobile number of the buyer
+    synonyms: [mobile, phone, contact no, mob no, contact]
+  - name: customer_pincode
+    type: string
+    validator: pincode
+    description: 6-digit PIN code of the buyer address
+    synonyms: [pin, pin code, postal code, zip]

@@ -1,0 +1,29 @@
+{
+  "features": [
+    "score",
+    "margin",
+    "lexical",
+    "value",
+    "is_none",
+    "from_memory",
+    "llm_agree"
+  ],
+  "coef": [
+    0.333584467994635,
+    2.0741841559858547,
+    1.9640883094350667,
+    -0.21713758902262062,
+    -0.286669789854669,
+    0.0,
+    0.0
+  ],
+  "intercept": 1.0060684577122085,
+  "t_auto": 0.9332,
+  "t_review": 0.5,
+  "meta": {
+    "n_train": 790,
+    "train_accuracy": 0.9493670886075949,
+    "ece_train": 0.0039,
+    "target_precision": 0.98
+  }
+}
