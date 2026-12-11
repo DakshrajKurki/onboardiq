@@ -6,3 +6,4 @@ bench_out/
 *.parquet
 .DS_Store
 bench_data/
+.env

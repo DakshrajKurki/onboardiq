@@ -44,7 +44,9 @@ MEMORY = MappingMemory(os.environ.get("ONBOARDIQ_MEMORY_DB") or None)
 def _cfg(llm: bool, llm_key: str | None) -> MapConfig:
     llm_cfg = None
     if llm_key:  # bring-your-own-key: used for this request only, never stored or logged
-        llm_cfg = LLMConfig(api_key=llm_key)
+        k = llm_key.strip()
+        provider = "gemini" if k.startswith("AIza") else "openai" if k.startswith("sk-") else "groq"
+        llm_cfg = LLMConfig.for_provider(provider, k)
     elif llm:
         llm_cfg = LLMConfig.from_env()
     return MapConfig(llm=llm_cfg)

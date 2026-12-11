@@ -37,7 +37,7 @@ fields:
     type: number
     required: true
     description: Shipped quantity, numeric
-    synonyms: [qty, quantity shipped, net qty, volume]
+    synonyms: [qty, quantity shipped, net qty, volume, pcs, pieces, nos, no of pieces, units]
   - name: unit
     type: enum
     allowed: [MT, SQM, SQFT, KG, PCS, CBM]

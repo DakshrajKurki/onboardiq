@@ -40,3 +40,11 @@ def test_session_audit_and_undo():
     assert s.audit[-1]["action"] == "reject"
     assert s.undo()
     assert s.result.mapping_cards()[0].status != "rejected"
+
+
+def test_customer_columns_mask_individuals_keep_businesses():
+    from onboardiq.privacy import mask_samples
+
+    out = mask_samples("CUSTOMER", ["REVATHY LOGANATHAN", "MANGALAM SHOP", "Hamburg Naturstein GmbH"], {})
+    assert out == ["R. L.", "MANGALAM SHOP", "Hamburg Naturstein GmbH"]
+    assert mask_samples("Style", ["MEN5004"], {}) == ["MEN5004"]  # not a name column: untouched

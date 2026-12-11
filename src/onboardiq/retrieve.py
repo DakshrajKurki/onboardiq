@@ -126,7 +126,11 @@ def value_affinity(profile: ColumnProfile, field: TargetField) -> float:
         return p.get(v, 0.0)
     # plain text field: penalise strongly-typed columns (a date column is not a buyer name)
     typed = max(p.get(k, 0) for k in ("date", "email", "gstin", "pan", "money", "number_unit"))
-    return 1 - 0.85 * typed
+    score = 1 - 0.85 * typed
+    filled = profile.n * (1 - profile.null_rate)
+    if field.type == "string" and filled >= 100 and profile.distinct_ratio * filled <= 2.5:
+        score *= 0.3  # two values over hundreds of rows is a flag ("Merchant"/"Amazon"), not a name or an ID
+    return score
 
 
 def _norm_value(v: str) -> str:
@@ -205,6 +209,11 @@ def score_matrix(profiles: list[ColumnProfile], schema: TargetSchema, embedder: 
         has_examples = np.array([1.0 if f.examples and not f.value_validator() else 0.0 for f in schema.fields])
         veto = np.where(has_examples > 0, 1.0, np.where(has_test > 0, 0.55 + 0.45 * val, 0.25 + 0.75 * val))
         combined = evidence * veto
+        # Some fields cannot be told apart by values (CGST vs IGST vs any amount): without header evidence, hold back.
+        gate = np.array([1.0 if not f.needs_header else 0.0 for f in schema.fields])
+        if gate.min() < 1:
+            header = np.clip((np.maximum(lex, sem) - 0.5) / 0.3, 0, 1)  # only a strong header match counts
+            combined = np.where(gate > 0, combined, combined * (0.35 + 0.65 * header))
     else:
         combined = wl * lex + ws * sem
     return ScoreMatrix([p.name for p in profiles], schema.names, lex, sem, val, combined)

@@ -17,6 +17,48 @@ app = typer.Typer(add_completion=False, help="OnboardIQ: messy spreadsheet -> cl
 console = Console()
 
 
+@app.command("set-key")
+def set_key_cmd(provider: str = typer.Argument(..., help="groq | gemini | openai")):
+    """Store an LLM API key privately in ~/.onboardiq/.env (typed hidden, owner-only file)."""
+    from .rerank import PROVIDERS, mask_key, save_key
+
+    if provider not in PROVIDERS or provider == "ollama":
+        raise typer.BadParameter("choose groq, gemini or openai (Ollama needs no key)")
+    key = typer.prompt(f"Paste your {provider} API key (hidden)", hide_input=True).strip()
+    if len(key) < 20:
+        raise typer.BadParameter("that does not look like an API key")
+    path = save_key(provider, key)
+    console.print(f"Saved {mask_key(key)} to {path} (only you can read it). Check it with: onboardiq llm-check")
+
+
+@app.command("llm-check")
+def llm_check_cmd(ping: bool = typer.Option(True, "--ping/--no-ping", help="Send one tiny test request")):
+    """Show which LLM OnboardIQ will use, with the key masked, and test it."""
+    from .rerank import DATA_NOTES, mask_key, rerank
+    from .schema import load_schema
+
+    cfg = LLMConfig.from_env()
+    if not cfg:
+        console.print("No LLM configured: OnboardIQ runs on its own signals only. Add one with: onboardiq set-key gemini")
+        raise typer.Exit()
+    console.print(f"Provider [bold]{cfg.provider}[/]  model {cfg.model}  key {mask_key(cfg.api_key)}")
+    if cfg.provider in DATA_NOTES:
+        console.print(f"[dim]{DATA_NOTES[cfg.provider]}[/]")
+    if ping:
+        schema = load_schema("export_manifest")
+        item = {"source": "Inv Dt", "evidence": "Inv Dt | type: date | patterns: date 100% | samples: 01/04/2026",
+                "candidates": ["invoice_date", "invoice_no"]}
+        cfg.cache_dir = Path("/tmp") / "onboardiq-llm-check"  # don't reuse a cached answer
+        try:
+            decisions, usage = rerank(schema, [item], cfg)
+        except Exception as e:  # message only: it never contains the key
+            console.print(f"[red]Test request failed:[/] {type(e).__name__}: {str(e)[:200]}")
+            raise typer.Exit(1)
+        ok = decisions and decisions[0].target == "invoice_date"
+        console.print(("[green]Works:[/] " if ok else "[yellow]Answered, but oddly:[/] ")
+                      + f"'Inv Dt' → {decisions[0].target if decisions else 'nothing'}  ({usage.get('total_tokens', '?')} tokens)")
+
+
 @app.command("schemas")
 def schemas_cmd():
     """List built-in target schemas."""
@@ -31,7 +73,7 @@ def map_cmd(
     out: Path | None = typer.Option(None, "--out", "-o", help="Write clean output (.csv or .parquet)"),
     cards_json: Path | None = typer.Option(None, "--cards", help="Write all fix cards as JSON"),
     customer: str | None = typer.Option(None, "--customer", help="Customer id for mapping memory"),
-    llm: bool = typer.Option(False, "--llm", help="Use the LLM reranker (GROQ_API_KEY or ONBOARDIQ_LLM_BASE_URL)"),
+    llm: bool = typer.Option(False, "--llm", help="Use the LLM reranker (key from `onboardiq set-key`)"),
 ):
     """Map a messy file onto a target schema and show every decision."""
     memory = None

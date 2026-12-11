@@ -20,6 +20,7 @@ class TargetField(BaseModel):
     validator: str | None = None
     allowed: list[str] | None = None
     examples: list[str] = Field(default_factory=list)  # sample values of the target column, when known
+    needs_header: bool = False  # values alone cannot identify it (e.g. CGST vs IGST vs any other amount)
 
     @property
     def label(self) -> str:

@@ -26,20 +26,48 @@ The test split uses header phrasings that appear in **no schema synonym list** a
 
 | Pipeline stage (cumulative) | Top-1 accuracy | Match precision | Match recall | Match F1 |
 |---|---|---|---|---|
-| 1. Lexical header matching only | 73.2% | 73.2% | 87.0% | 79.5% |
-| 2. + semantic similarity | 82.7% | 81.7% | 88.4% | 84.9% |
-| 3. + value validators (GSTIN checksum, dates, ₹…) | 87.8% | 87.7% | 92.4% | 90.0% |
-| 4. + global one-to-one assignment (Hungarian) | 93.3% | 94.9% | 94.2% | 94.6% |
-| **5. + 1:N split templates (full pipeline)** | **94.5%** | **96.4%** | **95.7%** | **96.0%** |
+| 1. Lexical header matching only | 71.7% | 71.7% | 85.2% | 77.9% |
+| 2. + semantic similarity | 83.0% | 82.0% | 88.8% | 85.3% |
+| 3. + value validators (GSTIN checksum, dates, ₹…) | 88.4% | 88.4% | 93.1% | 90.7% |
+| 4. + global one-to-one assignment (Hungarian) | 93.9% | 95.6% | 94.6% | 95.1% |
+| **5. + 1:N split templates (full pipeline)** | **95.1%** | **97.1%** | **96.0%** | **96.5%** |
 
 | What matters to an onboarding team | Result |
 |---|---|
-| Columns auto-applied without review | **76.6%**, at **98.8% precision** (target 98%, set on the dev split) |
-| Columns needing a human on the **second file from the same customer** | **23.4% → 0.6%** with per-customer memory |
-| Calibration error (ECE) | 0.022 |
+| Columns auto-applied without review | **74.8%**, at **98.8% precision** (target 98%, set on the dev split) |
+| Columns needing a human on the **second file from the same customer** | **25.2% → 0.6%** with per-customer memory |
+| Calibration error (ECE) | 0.013 |
 | Header-row detection (titles, grouped headers, blank gaps, side tables) | 100% |
 | Parser accuracy on correctly mapped columns | 98.3% of cells |
 | Median time per file (CPU, no LLM) | ~45 ms |
+
+### Real files: three public datasets OnboardIQ had never seen
+
+Synthetic data can't show what breaks on real exports, so I ran three real public files through it **blind**, then scored the results against mappings I labelled by hand (`bench/real/labels.json`, scored by `scripts/real_world_eval.py`):
+
+* **Amazon.in seller orders**, 2022 (5,000 rows, 23 columns), mapped to `gst_invoice`.
+* **An Indian apparel exporter's international sales**, 2021–22 (37,432 rows): one sheet holding a sales list, then a stock list, then the sales list again with its columns reordered, with no blank rows between them. Mapped to `export_manifest`.
+* **UCI Online Retail**, UK invoices from 2010 (5,000 rows), mapped to `export_manifest`.
+
+| | Columns right | Auto-applied (all correct?) | Wrong, but sent to a human | Tables found in the exporter file |
+|---|---|---|---|---|
+| **First run, blind** | **34 / 41 (83%)** | 11 (11 correct) | 7 of 7 mistakes | 1 of 3 |
+| After fixing what it exposed | 40 / 41 (98%) | 16 (16 correct) | 1 of 1 mistakes | 3 of 3 |
+
+**On the blind run, nothing wrong was auto-applied:** every mistake was routed to review. The run exposed six real bugs:
+
+* product codes like `SET389` were parsed as ₹389;
+* timestamps (`2010-12-01 08:26`) failed date parsing;
+* `PCS` wasn't recognised as quantity;
+* tax columns (CGST/IGST) could be claimed by any number column;
+* a two-value flag column (`Merchant`/`Amazon`) was proposed as the customer name;
+* a new table starting mid-sheet with no blank row was not split.
+
+The fixes were general rules, not dataset-specific patches. The held-out synthetic benchmark above was re-run after them and improved slightly.
+
+The "after" row is measured on the same three files, so **it is not a blind result**. The 83% is the honest number for unseen real data.
+
+The files aren't committed. `labels.json` says where each one comes from.
 
 ### Public benchmark: GDC (Magneto, PVLDB 2025)
 
@@ -59,7 +87,7 @@ How this compares with published methods on the same data: the best earlier non-
 
 * **All sample data is generated.** Company names in the sample files (Shree Stone Exports, Rajasthan Marble Traders, the buyers) are fictional, and so are every invoice, GSTIN and amount.
 
-* **The headline benchmark is synthetic.** The files come from a seeded generator of realistic Indian trade spreadsheets. I wrote both the generator and the parsers, so parser accuracy is optimistic. The GDC result is the outside check.
+* **The headline benchmark is synthetic.** The files come from a seeded generator of realistic Indian trade spreadsheets. I wrote both the generator and the parsers, so parser accuracy is optimistic. The real-file test and GDC are the outside checks, and both are small.
 * **No LLM was used for any number above.** The reranker is built and tested, and `onboardiq bench --llm` adds its row to the ablation table.
 * **Known failures** are semantic, and I left them unpatched on purpose, because adding synonyms after seeing the test set would leak it:
   * words that need real-world meaning: `Debtor` → customer name, `Particulars` → product description, `Invoiced On` → invoice date;
@@ -92,14 +120,14 @@ Full reports: [`docs/benchmark.md`](docs/benchmark.md) · [`docs/benchmark_publi
 
 ![Architecture](docs/architecture.svg)
 
-1. **Ingest** (`ingest.py`). Splits sheets on blank rows and columns (multi-table sheets). Scores candidate header rows, merges grouped two-row headers, and glues blocks split by a stray blank row when their column types match. Drops titles, totals rows, footers and repeated headers. Every decision becomes a **structure card**.
+1. **Ingest** (`ingest.py`). Splits sheets on blank rows and columns (multi-table sheets), and also where a different table starts with no blank row in between (a sudden, sustained change in which columns are filled and what kind of values they hold). Scores candidate header rows, merges grouped two-row headers, and glues blocks split by a stray blank row when their column types match. Drops titles, totals rows, footers and repeated headers. Every decision becomes a **structure card**.
 2. **Profile** (`profile.py`). For each column: type, null rate, samples, and pass rates for 14 validators. These include the **GSTIN mod-36 checksum**, PAN, PIN code, +91 phones, HS codes, Indian states and cities, lakh/crore amounts, "25 MT" quantities and 1…n row counters.
 3. **Retrieve** (`retrieve.py`). Three signals per (column, field):
    * **Lexical**: header vs name and synonyms, with abbreviation and **Hinglish** expansion (`tarikh`, `rakam`, `matra`).
    * **Semantic**: `bge-small-en-v1.5` if installed, otherwise char n-gram TF-IDF.
    * **Value**: weighted by how much a pass proves. A GSTIN checksum is near-proof; "is a number" proves little. When the target has example values, overlap with them counts as evidence.
 4. **Memory** (`memory.py`). This customer's past approvals and rejections override fresh guesses.
-5. **LLM rerank** (`rerank.py`, optional). One OpenAI-compatible call per file (Groq, Ollama, …), sent only for ambiguous columns. It offers an explicit `NONE` option, **masks PII** before sending (emails, phones, IDs, person names), caches results on disk, and validates output with Pydantic. Hallucinated fields are dropped.
+5. **LLM rerank** (`rerank.py`, optional). One OpenAI-compatible call per file (Groq, Gemini, OpenAI or a local Ollama model), sent only for ambiguous columns. It offers an explicit `NONE` option and **masks PII** before sending: emails, phones, GSTIN/PAN, and individuals' names in customer/buyer columns, while business names are kept. Results are cached on disk and validated with Pydantic; hallucinated fields are dropped.
 6. **Assign**. The Hungarian algorithm with a private `NONE` slot per column, so a field is never claimed twice.
 7. **1:N templates**. `"25.5 MT"` → quantity + unit, `Full Name` → first + last, `Qty (MT)` → `unit = MT`.
 8. **Calibrate and route** (`calibrate.py`). A logistic model fitted on a *separate* dev split turns raw scores into probabilities. Auto-accept is the lowest threshold that keeps dev precision ≥ 98%.
@@ -111,7 +139,7 @@ Full reports: [`docs/benchmark.md`](docs/benchmark.md) · [`docs/benchmark_publi
 
 * **Deterministic first, LLM last.** Most columns are settled in ~45 ms by explainable signals. The LLM is spent once per file, only where needed, which matters with Groq's free tier at 100 requests a day.
 * **Knowing when *not* to map is a feature.** Every test file has distractor columns, and `NONE` precision is reported.
-* **Calibrated, not just confident.** "76.6% auto-applied at 98.8% precision" is something an onboarding team can plan around.
+* **Calibrated, not just confident.** "74.8% auto-applied at 98.8% precision" is something an onboarding team can plan around.
 * **The output is a hand-off, not just a file.** An Analytics Engineer gets a dbt project whose tests encode the schema, with lineage back to the customer's original column names.
 
 ---
@@ -132,12 +160,38 @@ The UI is also pre-built inside the package, so `pip install -e ".[server]" && o
 onboardiq map examples/export_register_titles_totals.xlsx -s export_manifest -o clean.csv
 onboardiq map examples/gst_sales_register.csv -s gst_invoice --cards cards.json
 onboardiq bench                       # synthetic benchmark (≈25 s)
-onboardiq bench --llm                 # + LLM rerank row (GROQ_API_KEY or ONBOARDIQ_LLM_BASE_URL)
+onboardiq bench --llm                 # + LLM rerank row (needs a key, see below)
 ./scripts/fetch_gdc.sh && onboardiq bench-public bench_data/gdc/GDC_new
-pytest -q                             # 20 tests
+pytest -q                             # 22 tests
 ```
 
-LLM reranking: `export GROQ_API_KEY=…`, or use Ollama with `ONBOARDIQ_LLM_BASE_URL=http://localhost:11434/v1 ONBOARDIQ_LLM_MODEL=gpt-oss:20b`. In the UI you can also paste a key; it's used for that one import and never stored.
+### Add an LLM key (optional)
+
+OnboardIQ works without any LLM. A key only adds a second opinion on the columns it is unsure about.
+
+```bash
+onboardiq set-key gemini     # or: groq, openai. You paste the key; it is hidden as you type
+onboardiq llm-check          # shows provider, model and a masked key (AIza…x3fQ), then sends one tiny test
+onboardiq map file.xlsx -s export_manifest --llm
+```
+
+**Where the key is kept.** `set-key` writes it to `~/.onboardiq/.env` in your home folder. That is outside every repo, so it can't be committed, and the file is readable only by your user account (`chmod 600`). Real environment variables (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY`) override it.
+
+The key is never printed, logged or cached; only the model's answers are cached. In the web UI you can paste a key for a single import; it is used for that request and then dropped. The public Vercel demo uses no key at all.
+
+**What reaches the model.** One request per file, containing column names, detected types and five masked sample values per uncertain column, never the file itself. Before sending:
+
+* emails, phones, GSTIN and PAN are masked;
+* individuals' names in customer or buyer columns become initials;
+* business names are kept.
+
+**Which provider for real customer files:**
+
+* **Groq**: its terms bar training on API data. Free tier, so a good default.
+* **Gemini free tier**: Google may use prompts to improve its products, and human reviewers may read them. Fine for public or sample files. For confidential files, turn on billing for the key, which switches it to paid terms with no training on your data, or use Groq or Ollama.
+* **Ollama** (`ONBOARDIQ_LLM_BASE_URL=http://localhost:11434/v1`): runs on your own computer, so nothing leaves it.
+
+Gemini defaults to `gemini-3.5-flash-lite`. Change the model with `ONBOARDIQ_LLM_MODEL`.
 
 ### Use it from Claude Desktop or Cursor (MCP)
 

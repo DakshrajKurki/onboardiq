@@ -38,25 +38,29 @@ fields:
     synonyms: [taxable amt, assessable value, taxable amount, value before tax, basic amount]
   - name: gst_rate
     type: number
+    needs_header: true
     description: GST rate in percent
     synonyms: [rate, tax rate, gst %, rate of tax, gst rate %]
   - name: cgst
     type: amount
+    needs_header: true
     description: Central GST amount
     synonyms: [cgst amt, central tax, cgst amount]
   - name: sgst
     type: amount
+    needs_header: true
     description: State GST amount
     synonyms: [sgst amt, state tax, sgst amount, utgst]
   - name: igst
     type: amount
+    needs_header: true
     description: Integrated GST amount
     synonyms: [igst amt, integrated tax, igst amount]
   - name: invoice_total
     type: amount
     required: true
     description: Total invoice value including tax
-    synonyms: [total, grand total, invoice value, net amount, total amount, bill amount]
+    synonyms: [total, grand total, invoice value, net amount, total amount, bill amount, amount, order amount, order value]
   - name: customer_phone
     type: phone
     description: Contact mobile number of the buyer

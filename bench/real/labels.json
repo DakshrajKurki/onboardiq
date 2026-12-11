@@ -1,0 +1,24 @@
+{
+  "_about": "Hand-labelled correct mappings for three real public files. Columns not listed should map to NONE. 'accept' lists alternatives a reviewer would also accept.",
+  "files": {
+    "amazon_india_orders_2022.csv": {
+      "schema": "gst_invoice",
+      "source": "Amazon.in seller order report, Apr-Jun 2022 (Kaggle: 'E-Commerce Sales Dataset', Amazon Sale Report.csv), first 5,000 rows",
+      "truth": {"Order ID": "invoice_no", "Date": "invoice_date", "Amount": "invoice_total",
+                "ship-state": "place_of_supply", "ship-postal-code": "customer_pincode"},
+      "accept": {"Amount": ["taxable_value"]}
+    },
+    "apparel_exporter_international_sales_2021.csv": {
+      "schema": "export_manifest",
+      "source": "Indian apparel exporter's international B2B sales, Jun 2021-May 2022 (same Kaggle dataset, International sale Report.csv), full file: sales list, stock list and a reordered repeat of the sales list on one sheet",
+      "truth": {"DATE": "invoice_date", "CUSTOMER": "buyer_name", "PCS": "quantity", "GROSS AMT": "fob_value_inr"},
+      "tables": 3
+    },
+    "uk_online_retail_invoices_2010.csv": {
+      "schema": "export_manifest",
+      "source": "UCI Online Retail (UK gift-ware wholesaler, Dec 2010), first 5,000 rows",
+      "truth": {"InvoiceNo": "invoice_no", "Description": "product_description", "Quantity": "quantity",
+                "InvoiceDate": "invoice_date", "CustomerID": "buyer_name", "Country": "destination_country"}
+    }
+  }
+}

@@ -72,7 +72,7 @@ def parse_date(value, order: str = "DMY", allow_serial: bool = False) -> date | 
     s = str(value).strip()
     if not s:
         return None
-    s = re.sub(r"\s+00:00:00$", "", s)
+    s = re.sub(r"[ T]\d{1,2}:\d{2}(:\d{2}(\.\d+)?)?\s*([AaPp][Mm])?$", "", s)  # drop a time part: "2010-12-01 08:26:00"
     try:
         if re.fullmatch(r"\d{5}(\.0)?", s):  # Excel serial number
             if not allow_serial:

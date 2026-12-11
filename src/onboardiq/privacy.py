@@ -30,17 +30,33 @@ def detect_kind(s: str) -> str | None:
     return None
 
 
-PERSON_HINTS = re.compile(r"\b(name|contact|person|first|last|surname|owner|salesperson)\b", re.I)
+NAME_COLUMN = re.compile(r"name|contact|person|first|last|surname|owner|salesperson|customer|buyer|consignee|"
+                         r"party|client|importer|recipient|bill\s*to|ship\s*to|grahak|kharidar", re.I)
+# A value with one of these words is a business, and business names are not personal data.
+COMPANY_WORD = re.compile(
+    r"\b(ltd|limited|pvt|private|llp|llc|inc|corp|corporation|co|company|gmbh|srl|spa|sa|bv|fze|fzco|wll|pty|plc|"
+    r"trading|traders|trade|exports?|imports?|industries|enterprises?|international|global|group|stores?|shop|"
+    r"boutique|mart|works|house|sons|brothers|bros|agency|agencies|solutions|services|marble|granite|stones?|"
+    r"tiles|textiles?|fashions?|retail|wholesale|distributors?|suppliers?|marketing)\b\.?", re.I)
 
 
 def mask_samples(header: str, samples: list[str], patterns: dict[str, float]) -> list[str]:
-    """Mask a column's samples. Person-name columns are reduced to initials."""
-    kind = None
+    """Mask a column's samples before they leave the machine.
+
+    Emails, phones, GSTIN and PAN are masked wherever they appear. In any column that could hold names
+    (customer, buyer, party, contact...), each value that does not look like a business is cut to
+    initials: real customer lists mix shops ("Mangalam Shop") with individuals ("R. L.").
+    """
     for k in ("email", "gstin", "pan", "phone_in"):
         if patterns.get(k, 0) >= 0.5:
-            kind = k
-            break
-    company_like = re.search(r"company|firm|org|business|buyer|consignee|party|customer|importer", header, re.I)
-    if kind is None and PERSON_HINTS.search(header) and not company_like:
-        kind = "person"
-    return [mask_value(s, kind) if kind else s for s in samples]
+            return [mask_value(s, k) for s in samples]
+    if not NAME_COLUMN.search(header):
+        return list(samples)
+    out = []
+    for s in samples:
+        text = str(s)
+        if COMPANY_WORD.search(text) or not re.search(r"[A-Za-z\u0900-\u097F]", text):
+            out.append(text)
+        else:
+            out.append(mask_value(text, "person"))
+    return out

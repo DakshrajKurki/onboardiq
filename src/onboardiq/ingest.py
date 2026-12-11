@@ -255,6 +255,10 @@ def _build_table(name: str, grid: Grid, r0: int, r1: int, c0: int, c1: int) -> T
                              title=f"Skipped {len(title_rows)} title row(s) above the table",
                              detail=text[:200], before=[text[:80]]))
 
+    # a row number in the header's first cell (a pandas index column) is not a column name
+    if header_cells and header_cells[0] and re.fullmatch(r"\d+", str(header_cells[0]).strip()) and len(rows) > h + 1 \
+            and str(rows[h + 1][0] or "").strip() == str(int(header_cells[0]) + 1):
+        header_cells[0] = "index"
     header = _dedupe([(c or f"column_{j + 1}").strip() for j, c in enumerate(header_cells)])
     norm_header = [c.lower() for c in header]
     data, dropped_totals, dropped_notes, dropped_repeat = [], [], [], 0
@@ -317,6 +321,67 @@ def _looks_like_continuation(grid: Grid, prev: tuple[int, int], block: tuple[int
     return has_data and agree >= 0.8
 
 
+def _split_by_shape(grid: Grid, r0: int, r1: int, c0: int, c1: int, run: int = 5) -> list[tuple[int, int]]:
+    """Split a block where a different table starts with no blank row in between.
+
+    Real exports do this: a sales list, then a stock list in the first two columns, then the sales list
+    again with its columns in another order. A new segment starts when `run` consecutive rows use a
+    clearly different set of columns (Jaccard distance > 0.5) AND either add columns the current segment
+    never uses or put a different kind of value (text vs data) in the columns they share. Rows that are
+    merely sparse (optional cells left empty) keep their column types, so they never split a table.
+    """
+    width = c1 - c0 + 1
+    occ = [[grid[r][c] is not None for c in range(c0, c1 + 1)] for r in range(r0, r1 + 1)]
+    def k(v):  # coarse value kind; product codes like "JNE3826" count as text, not data
+        if v is None:
+            return "-"
+        if parse_date(v) is not None:
+            return "date"
+        return "num" if parse_amount(v) is not None else "text"
+
+    kind = [[k(grid[r][c]) for c in range(c0, c1 + 1)] for r in range(r0, r1 + 1)]
+    n = len(occ)
+    if n < 3 * run:
+        return [(r0, r1)]
+    cuts, seg_start = [], 0
+    used = [0] * width
+    kinds: list[dict[str, int]] = [{} for _ in range(width)]
+    rows_in_seg = 0
+
+    def typical() -> set[int]:
+        return {j for j in range(width) if rows_in_seg and used[j] / rows_in_seg >= 0.3}
+
+    def differs(i: int, t: set[int]) -> bool:
+        row = {j for j in range(width) if occ[i][j]}
+        if not row or not t:
+            return False
+        if 1 - len(row & t) / len(row | t) <= 0.5:
+            return False
+        if row - t:
+            return True
+        # same or fewer columns: only a split if the shared columns now hold a different kind of value
+        flips = sum(1 for j in row & t if kinds[j] and kind[i][j] != max(kinds[j], key=kinds[j].get))
+        return flips >= max(1, len(row & t) // 2)
+
+    i = 0
+    while i < n:
+        if rows_in_seg >= run and i + run <= n:
+            t = typical()
+            if all(differs(k, t) for k in range(i, i + run)):
+                cuts.append(i)
+                used, kinds, rows_in_seg = [0] * width, [{} for _ in range(width)], 0
+        for j in range(width):
+            if occ[i][j]:
+                used[j] += 1
+                kinds[j][kind[i][j]] = kinds[j].get(kind[i][j], 0) + 1
+        rows_in_seg += 1
+        i += 1
+    if not cuts:
+        return [(r0, r1)]
+    bounds = [0, *cuts, n]  # a new table's header row is itself the first "different" row, so it opens the segment
+    return [(r0 + a, r0 + b - 1) for a, b in zip(bounds, bounds[1:])]
+
+
 def detect_tables(grid: Grid, sheet_name: str = "sheet") -> tuple[list[Table], list[FixCard]]:
     cards: list[FixCard] = []
     blocks = _split_rows(grid)
@@ -341,9 +406,10 @@ def detect_tables(grid: Grid, sheet_name: str = "sheet") -> tuple[list[Table], l
             if max_cells <= 1:
                 title_text.extend(c for row in block_rows for c in row if c)
                 continue
-            t = _build_table(f"{sheet_name}!T{len(tables) + 1}", grid, r0, r1, c0, c1)
-            if t:
-                tables.append(t)
+            for s0, s1 in _split_by_shape(grid, r0, r1, c0, c1):
+                t = _build_table(f"{sheet_name}!T{len(tables) + 1}", grid, s0, s1, c0, c1)
+                if t:
+                    tables.append(t)
     if title_text:
         cards.append(FixCard(kind="structure", status="auto", confidence=0.9,
                              title=f"Ignored {len(title_text)} title/note line(s) outside the table",

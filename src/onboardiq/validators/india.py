@@ -116,7 +116,7 @@ def parse_amount(value) -> float | None:
     negative = s.startswith("(") and s.endswith(")")
     s = s.strip("()")
     s = _CURRENCY.sub("", s).strip()
-    s = re.sub(r"^[^\d(+\-.]+", "", s)  # leading mojibake, e.g. a rupee sign mangled by cp1252
+    s = re.sub(r"^[^A-Za-z0-9(+\-.]+", "", s)  # leading mojibake (a rupee sign mangled by cp1252); never strip letters: "SET389" is a code, not 389
     scale = 1.0
     for pattern, factor in _SCALE_WORDS:
         if pattern.search(s):
